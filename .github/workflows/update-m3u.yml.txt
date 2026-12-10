@@ -2,8 +2,8 @@ name: Update Playlists
 
 on:
   schedule:
-    # UTC 04:18 ºÍ 12:18
-    # ¶ÔÓ¦±±¾©Ê±¼ä 12:18 ºÍ 20:18
+    # UTC 04:18 å’Œ 12:18
+    # å¯¹åº”åŒ—äº¬æ—¶é—´ 12:18 å’Œ 20:18
     - cron: '18 4,12 * * *'
   workflow_dispatch:
 
@@ -35,6 +35,6 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Auto-update Playlists"
-          # ÕâÀïÍ¬²½¸Ä³ÉÁË dianshiju.txt
-          file_pattern: "dianshizhibo/huya.txt dianshizhibo/dianshiju.txt"
+          # è¿™é‡ŒåŒæ­¥æ”¹æˆäº† dianshiju.txt
+          file_pattern: "gengxin/shuju.txt gengxin/dianshiju.txt"
           disable_globbing: true
