@@ -9,13 +9,13 @@ SOURCES = [
     {
         # 第一个：输出 TXT，原样保存为 txt
         "url": "http://wangqing.vip/tv/huya/",
-        "output": "dianshizhibo/huya.txt",
+        "output": "gengxin/shuju.txt",
         "format": "txt",
     },
     {
         # 第二个：输出 TXT，原样保存为 txt
         "url": "http://www.wangqing.vip/zhuiju/",
-        "output": "dianshizhibo/dianshiju.txt",
+        "output": "gengxin/dianshiju.txt",
         "format": "txt",
     },
 ]
