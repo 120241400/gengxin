@@ -8,7 +8,7 @@ import sys
 SOURCES = [
     {
         # 第一个：输出 TXT，原样保存为 txt
-        "url": "http://wangqing.vip/tv/huya/",
+        "url": "https://wangqing2.prophp.org/888/6.php",
         "output": "gengxin/shuju.txt",
         "format": "txt",
     },
