@@ -2,18 +2,13 @@ import requests
 from pathlib import Path
 import sys
 
-# ============================================================
-# 配置区：改成你的两个 PHP 远程地址
-# ============================================================
 SOURCES = [
     {
-        # 第一个：输出 TXT，原样保存为 txt
         "url": "https://wangqing2.prophp.org/888/6.php",
         "output": "gengxin/shuju.txt",
         "format": "txt",
     },
     {
-        # 第二个：输出 TXT，原样保存为 txt
         "url": "http://www.wangqing.vip/zhuiju/",
         "output": "gengxin/dianshiju.txt",
         "format": "txt",
@@ -30,16 +25,10 @@ def fetch(url: str) -> str:
     resp.encoding = resp.apparent_encoding or "utf-8"
     return resp.text
 
-def save_raw_m3u(text: str, output: str) -> None:
-    text = text.replace("\r\n", "\n").strip()
-    if not text.startswith("#EXTM3U"):
-        text = "#EXTM3U\n" + text
-    Path(output).parent.mkdir(parents=True, exist_ok=True)
-    Path(output).write_text(text + "\n", encoding="utf-8")
-
 def save_raw_txt(text: str, output: str) -> None:
-    """原样保存 TXT，仅处理换行符和去除首尾多余空白"""
     text = text.replace("\r\n", "\n").strip()
+    if not text:
+        raise ValueError("抓取到的内容为空")
     Path(output).parent.mkdir(parents=True, exist_ok=True)
     Path(output).write_text(text + "\n", encoding="utf-8")
 
@@ -48,10 +37,7 @@ def main() -> None:
         print(f"[抓取] {item['url']}")
         try:
             text = fetch(item["url"])
-            if item["format"] == "m3u":
-                save_raw_m3u(text, item["output"])
-            elif item["format"] == "txt":
-                save_raw_txt(text, item["output"])
+            save_raw_txt(text, item["output"])
             print(f"[写入] {item['output']}")
         except Exception as e:
             print(f"[错误] {item['url']} 失败: {e}")
